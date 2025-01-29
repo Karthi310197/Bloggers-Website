@@ -7,3 +7,4 @@ const db = require('./Config/db');
         console.error('Database connection failed:', error);
     }
 })();
+//
