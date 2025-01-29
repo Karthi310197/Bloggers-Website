@@ -1,8 +1,19 @@
-const mysql = require('mysql2/promise');
+
+
+const mysql = require("mysql2");
+const dotenv = require("dotenv");
+
+// Load environment variables
+dotenv.config();
+
 const pool = mysql.createPool({
-    host: 'db.trex-sandwich.com',
-    user: 'ad887',
-    password: '1670861',
-    database: 'ad887',
+    host: process.env.DB_HOST || "db.trex-sandwich.com",
+    user: process.env.DB_USER || "ad887",
+    password: process.env.DB_PASSWORD || "1670861",
+    database: process.env.DB_NAME || "ad887",
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
-module.exports = pool;
+
+module.exports = pool.promise();
