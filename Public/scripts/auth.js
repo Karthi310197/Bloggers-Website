@@ -10,9 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// For handling the register
+// For handling the Login
 
-async function handleRegister(event) {
+async function handleLogin(event) {
     event.preventDefault();
 
     // Getting the inputs
@@ -26,13 +26,29 @@ async function handleRegister(event) {
         return;
     }
 
-
+   //Login request to server
     try {
         const response = await fetch("/api/users/login", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({username, password})
         });
+
+        const data = await response.json();   // Handle login
+        if (response.ok) {
+            showAlert(data.message, "success");
+            setTimeout(() => (window.location.href = "/articles"), 1500);
+        } else {
+            showAlert(data.message || "Login failed.", "error");
+        }
+    } catch (error) {
+                console.error("Error logging in:", error);
+                showAlert("An unexpected error occurred. Please try again later.", "error");
+
+
+    }
+
+    function showAlert() {
 
     }
 }
