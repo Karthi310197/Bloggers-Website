@@ -1,21 +1,35 @@
 
 // Testing the database connection
 
-const db = require('./Config/db');   //
-(async () => {
+ const db = require('./Config/db.js');   // Testing the mariadb
+async function checkConnection() {
+    let conn;
     try {
-        const [rows] = await db.query('SELECT 1 + 20 AS result');
-        console.log('Database connected:', rows[0].result);
-    } catch (error) {
-        console.error('Database connection failed:', error);
+        conn = await db.getConnection(); // Use the correctly defined pool
+        console.log('Connected to MariaDB!');
+
+        // Run a test query
+        const rows = await conn.query('SELECT 1 as test');
+        console.log('Database response:', rows);
+    } catch (err) {
+        console.error('MariaDB connection error:', err);
+    } finally {
+        if (conn) {
+            await conn.release(); // Release connection instead of ending it
+            console.log('Connection released');
+        }
     }
-})();
+}
+
+// Call the function
+checkConnection();
 
 
 const express = require("express");
 const path = require("path");
 const dotenv = require("dotenv");
-const exphbs = require("express-handlebars");             // Add this for Handlebars
+const exphbs = require("express-handlebars");// Add this for Handlebars
+
 
 // Load environment variables
 dotenv.config();
@@ -43,7 +57,7 @@ app.use("/scripts", express.static(path.join(__dirname, "Public", "scripts")));
 
 // Render Handlebars templates
  app.get("/", (req, res) => {
-    res.render('index');
+    res.render("login", { title: "Login - Blogging Platform" });
 });
 //
  app.get("/register", (req, res) => {
@@ -51,7 +65,7 @@ app.use("/scripts", express.static(path.join(__dirname, "Public", "scripts")));
 });
 
 // Start server
-const PORT = process.env.EXPRESS_PORT || 5000;
+const PORT = process.env.EXPRESS_PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
