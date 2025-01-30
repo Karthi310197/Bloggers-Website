@@ -64,5 +64,30 @@ button {
 }
 
 
+input:focus,
+textarea:focus,
+button:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.5);
+}
 
+
+textarea {
+    min-height: 80px;
+    resize: none;
+}
+
+button {
+    background-color:palevioletred;
+    color: white;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color:red;
+}
 
