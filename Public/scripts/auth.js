@@ -17,4 +17,6 @@ async function handleRegister(event) {
     event.preventDefault();
 
 }
-
+// Getting the inputs
+const username = document.getElementById("username").value.trim();
+const password = document.getElementById("password").value;
