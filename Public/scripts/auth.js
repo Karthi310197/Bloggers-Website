@@ -11,12 +11,19 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// For handling the register
+     // For handling the register
 
 async function handleRegister(event) {
     event.preventDefault();
 
+    // Getting the inputs
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+
+    //validate the input
+    if (!username || !password) {
+        showAlert("Both username and password are required.", "error");
+    }      return;
+
 }
-// Getting the inputs
-const username = document.getElementById("username").value.trim();
-const password = document.getElementById("password").value;
