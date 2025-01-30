@@ -1,4 +1,3 @@
-
 //Adding the event listener for loading the page
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -11,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-     // For handling the register
+// For handling the register
 
 async function handleRegister(event) {
     event.preventDefault();
@@ -24,6 +23,16 @@ async function handleRegister(event) {
     //validate the input
     if (!username || !password) {
         showAlert("Both username and password are required.", "error");
-    }      return;
+        return;
+    }
 
+
+    try {
+        const response = await fetch("/api/users/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({username, password})
+        });
+
+    }
 }
