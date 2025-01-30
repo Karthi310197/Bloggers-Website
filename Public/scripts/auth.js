@@ -9,3 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
         loginForm.addEventListener("submit", handleLogin);
     }
 });
+
+
+// For handling the register
+
+async function handleRegister(event) {
+    event.preventDefault();
+
+}
+
