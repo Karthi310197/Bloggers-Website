@@ -1,11 +1,19 @@
 //Adding the event listener for loading the page
 
-document.addEventListener("DOMContentLoaded", () => {
+function handleRegister() {
 
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const registerForm = document.getElementById("register-form");
     const loginForm = document.getElementById("login-form");
 
     if (loginForm) {
         loginForm.addEventListener("submit", handleLogin);
+    }
+
+    if (registerForm) {
+        registerForm.addEventListener("submit", handleRegister);
     }
 });
 
@@ -52,3 +60,5 @@ async function handleLogin(event) {
 
     }
 }
+
+
