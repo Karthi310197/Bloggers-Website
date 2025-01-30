@@ -1,12 +1,12 @@
 
 
-const mysql = require("mysql2");
+const mariadb = require("mariadb");
 const dotenv = require("dotenv");
 
 // Load environment variables
 dotenv.config();
 
-const pool = mysql.createPool({
+const pool = mariadb.createPool({
     host: process.env.DB_HOST || "db.trex-sandwich.com",
     user: process.env.DB_USER || "ad887",
     password: process.env.DB_PASSWORD || "1670861",
@@ -16,4 +16,4 @@ const pool = mysql.createPool({
     queueLimit: 0
 });
 
-module.exports = pool.promise();
+module.exports = pool
