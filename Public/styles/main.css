@@ -8,7 +8,7 @@ body {
 }
 
 header {
-    background-color: #007bff;
+    background-color: lightcoral;
     color: white;
     text-align: center;
     padding: 1.5rem;
@@ -18,6 +18,17 @@ header {
 header h1 {
     margin: 0;
     font-size: 2.5rem;
+}
+
+
+.form {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 
