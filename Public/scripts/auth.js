@@ -93,15 +93,19 @@ async function handleLogin(event) {
             } else {
                 showAlert(data.message || "Registration failed.", "error");
             }
-        }
 
-
-
-
-        function showAlert() {
-
+            //Handling Unexpected Errors
+        } catch (error) {
+            console.error("Error during registration:", error);
+            showAlert("An unexpected error occurred. Please try again later.", "error");
         }
     }
+
+
+    function showAlert() {
+
+    }
+
 
 }
 
