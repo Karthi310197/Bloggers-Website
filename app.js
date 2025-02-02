@@ -41,8 +41,8 @@ const app = express();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.set('view engine', 'handlebars');
-app.set("views", path.join(__dirname, "views"));
+// app.set('view engine', 'handlebars');
+// app.set("views", path.join(__dirname, "views"));
 
 // Enable CORS
 app.use(
@@ -79,6 +79,14 @@ app.set("views", path.join(__dirname, "Views")); // Handlebars templates in View
 app.use("/styles", express.static(path.join(__dirname, "Public", "styles")));
 app.use("/scripts", express.static(path.join(__dirname, "Public", "scripts")));
 
+// Routes
+const userRoutes = require("./Routes/userRoutes");
+
+
+// API routes
+app.use("/api/users", userRoutes);
+
+
 // Render Handlebars templates
  app.get("/", (req, res) => {
     res.render("login", { title: "Login - Blogging Platform" });
@@ -87,6 +95,16 @@ app.use("/scripts", express.static(path.join(__dirname, "Public", "scripts")));
  app.get("/register", (req, res) => {
      res.render("register", { title: "Register - Blogging Platform" });
 });
+
+// Test session route
+app.get("/api/session", (req, res) => {
+    if (req.session.user) {
+        res.json({ session: req.session.user });
+    } else {
+        res.status(401).json({ message: "No active session." });
+    }
+});
+
 
 // Start server
 const PORT = process.env.EXPRESS_PORT || 3000;
