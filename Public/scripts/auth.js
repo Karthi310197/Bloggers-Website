@@ -1,9 +1,4 @@
 //Adding the event listener for loading the page
-
-function handleRegister() {
-
-}
-
 document.addEventListener("DOMContentLoaded", () => {
     const registerForm = document.getElementById("register-form");
     const loginForm = document.getElementById("login-form");
@@ -34,7 +29,7 @@ async function handleLogin(event) {
         return;
     }
 
-   //Login request to server
+    //Login request to server
     try {
         const response = await fetch("/api/users/login", {
             method: "POST",
@@ -50,8 +45,32 @@ async function handleLogin(event) {
             showAlert(data.message || "Login failed.", "error");
         }
     } catch (error) {
-                console.error("Error logging in:", error);
-                showAlert("An unexpected error occurred. Please try again later.", "error");
+        console.error("Error logging in:", error);
+        showAlert("An unexpected error occurred. Please try again later.", "error");
+
+
+    }
+
+
+    //Handle Registration
+
+    async function handleRegister(event) {
+        event.preventDefault();
+
+
+        // Getting the inputs
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const realName = document.getElementById("real-name").value.trim();
+        const dob = document.getElementById("dob").value;
+        const bio = document.getElementById("bio").value.trim();
+
+        if (password !== confirmPassword) {
+            showAlert("Passwords do not match!", "error");
+            return;
+        }
 
 
     }
@@ -60,5 +79,9 @@ async function handleLogin(event) {
 
     }
 }
+
+
+
+
 
 
