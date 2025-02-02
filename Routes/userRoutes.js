@@ -17,5 +17,12 @@ router.post("/register", async (req, res) => {
         // Hash the password
         const hash = await bcrypt.hash(password, 10);
 
+        // Insert user into the database
+        const query = `INSERT INTO persons (username, password_hash, real_name, dob, bio) VALUES (?, ?, ?, ?, ?)`;
+        const values = [username, hash, realName, dob, bio];
 
-    }
+        await db.query(query, values);
+        res.status(201).json({ message: "User registered successfully." });
+}
+
+});
