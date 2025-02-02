@@ -67,20 +67,32 @@ async function handleLogin(event) {
         const dob = document.getElementById("dob").value;
         const bio = document.getElementById("bio").value.trim();
 
+        // validating the inputs
         if (password !== confirmPassword) {
             showAlert("Passwords do not match!", "error");
             return;
         }
 
+        //Sending a Registration Request to the Server
 
+        try {
+            const response = await fetch("/api/users/register", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({username, password, realName, dob, bio})
+            });
+
+
+        }
+
+
+
+        function showAlert() {
+
+        }
     }
 
-    function showAlert() {
-
-    }
 }
-
-
 
 
 
