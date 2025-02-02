@@ -18,7 +18,7 @@ router.post("/register", async (req, res) => {
         const hash = await bcrypt.hash(password, 10);
 
         // Insert user into the database
-        const query = `INSERT INTO persons (username, password_hash, real_name, dob, bio) VALUES (?, ?, ?, ?, ?)`;
+        const query = `INSERT INTO users (username, password_hash, real_name, dob, bio) VALUES (?, ?, ?, ?, ?)`;
         const values = [username, hash, realName, dob, bio];
 
         await db.query(query, values);
@@ -37,3 +37,5 @@ router.post("/register", async (req, res) => {
     }
 
 });
+
+module.exports = router;
