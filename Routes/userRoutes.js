@@ -17,6 +17,7 @@ router.post("/register", async (req, res) => {
         // Hash the password
         const hash = await bcrypt.hash(password, 10);
 
+
         // Insert user into the database
         const query = `INSERT INTO users (username, password_hash, real_name, dob, bio) VALUES (?, ?, ?, ?, ?)`;
         const values = [username, hash, realName, dob, bio];
@@ -38,4 +39,52 @@ router.post("/register", async (req, res) => {
 
 });
 
+
+router.post("/login", async (req, res) => {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+        return res
+            .status(400)
+            .json({ message: "Both username and password are required." });
+    }
+
+    try {
+        const results = await db.query("SELECT * FROM users WHERE username = ?", [
+            username
+        ]);
+
+        if (results.length === 0) {
+            return res.status(401).json({ message: "Invalid username or password." });
+        }
+
+        const user = results[0];
+        const isMatch = await bcrypt.compare(password, user.password_hash);
+
+        if (isMatch) {
+            // Set session user data
+            req.session.user = { id: user.id, username: user.username };
+            return res
+                .status(200)
+                .json({ message: "Login successful.", user: req.session.user });
+        } else {
+            return res.status(401).json({ message: "Invalid username or password." });
+        }
+    } catch (err) {
+        console.error("Error during login:", err);
+        return res.status(500).json({ message: "Internal server error." });
+    }
+});
+
+router.get("/test-session", (req, res) => {
+    if (req.session.user) {
+        res.json({ session: req.session.user });
+    } else {
+        res.json({ message: "No session found." });
+    }
+});
+
+
+
 module.exports = router;
+
