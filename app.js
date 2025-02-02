@@ -1,7 +1,7 @@
 
 // Testing the database connection
 
- const db = require('./Config/db.js');   // Testing the mariadb
+  const db = require('./Config/db');   // Testing the mariadb
 async function checkConnection() {
     let conn;
     try {
@@ -29,7 +29,8 @@ const express = require("express");
 const path = require("path");
 const dotenv = require("dotenv");
 const exphbs = require("express-handlebars");// Add this for Handlebars
-
+const session = require("express-session");
+const cors = require("cors");
 
 // Load environment variables
 dotenv.config();
@@ -42,6 +43,29 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.set('view engine', 'handlebars');
 app.set("views", path.join(__dirname, "views"));
+
+// Enable CORS
+app.use(
+    cors({
+        origin: process.env.CLIENT_ORIGIN || "http://localhost:3000",
+        credentials: true
+    })
+);
+
+// Configure session middleware
+app.use(
+    session({
+        secret: process.env.SESSION_SECRET || "default_secret",
+        resave: false,
+        saveUninitialized: false,
+        cookie: {
+            secure: process.env.NODE_ENV === "production",
+            httpOnly: true,
+            maxAge: 1000 * 60 * 60 * 24
+        }
+    })
+);
+
 
 // Set Handlebars as the view engine
 app.engine(
@@ -69,3 +93,5 @@ const PORT = process.env.EXPRESS_PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+
