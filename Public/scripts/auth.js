@@ -83,7 +83,18 @@ async function handleLogin(event) {
             });
 
 
+            const data = await response.json(); // Handling the server response
+
+            //Handling the Server Response
+
+            if (response.ok) {
+                showAlert(data.message, "success");
+                setTimeout(() => (window.location.href = "/login"), 1500);
+            } else {
+                showAlert(data.message || "Registration failed.", "error");
+            }
         }
+
 
 
 
