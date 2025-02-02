@@ -10,8 +10,12 @@ router.post("/register", async (req, res) => {
 
     // Validate inputs
     if (!username || !password || !realName || !dob) {
-        return res.status(400).json({ message: "All fields are required." });
+        return res.status(400).json({message: "All fields are required."});
     }
 
+    try {
+        // Hash the password
+        const hash = await bcrypt.hash(password, 10);
 
-})
+
+    }
