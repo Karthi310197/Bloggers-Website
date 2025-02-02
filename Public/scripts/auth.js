@@ -51,7 +51,7 @@ async function handleLogin(event) {
 
     }
 
-
+}
     //Handle Registration
 
     async function handleRegister(event) {
@@ -76,7 +76,7 @@ async function handleLogin(event) {
         //Sending a Registration Request to the Server
 
         try {
-            const response = await fetch("/api/users/register", {
+            const response = await fetch("http://localhost:3000/api/users/register", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({username, password, realName, dob, bio})
@@ -102,12 +102,20 @@ async function handleLogin(event) {
     }
 
 
-    function showAlert() {
+    function showAlert(message, type) {
+            const alertBox = document.createElement("div");
+            alertBox.className = `alert ${type}`;
+            alertBox.textContent = message;
 
-    }
+            document.body.appendChild(alertBox);
+
+            setTimeout(() => {
+                alertBox.remove();
+            }, 3000);
+        }
 
 
-}
+
 
 
 
