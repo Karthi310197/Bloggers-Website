@@ -28,7 +28,7 @@ main {
     max-width: 900px;
     margin: 2rem auto;
     padding: 1.5rem;
-    background: white;
+    background: wheat;
     border-radius: 12px;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -89,5 +89,11 @@ button {
 
 button:hover {
     background-color:red;
+}
+
+.error-message {
+    color: #e63946;
+    font-size: 0.9rem;
+    margin-top: -0.5rem;
 }
 
