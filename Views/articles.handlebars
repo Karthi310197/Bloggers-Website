@@ -8,6 +8,19 @@
 </head>
 <body>
 {{> header title="Explore Articles"}}
+<button onclick="handleLogout()">Logout</button>
+<button onclick="deleteAccount()">DeleteAccount</button>
+<main>
+    <section class="articles-list" id="articles-list">
+        {{#each articles}}
+            <div class="article">
+                <h3>{{title}}</h3>
+                <p>{{content}}</p>
+                <button onclick="likeArticle({{id}})">Like ({{likes}})</button>
+                <button onclick="viewComments({{id}})">View Comments</button>
+
+            </div>
+        {{/each}}
 
 </body>
 </html>
