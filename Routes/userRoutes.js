@@ -88,14 +88,28 @@ router.get("/test-session", (req, res) => {
 router.post("/logout", (req, res) => {
     req.session.destroy((err) => {
         if (err) {
-            res.status(500).json({ message: "Logout failed." });
+            res.status(500).json({message: "Logout failed."});
         } else {
-            res.status(200).json({ message: "Logout successful." });
+            res.status(200).json({message: "Logout successful."});
         }
     });
+
 });
 
-module.exports = router;
+// delete the user info
+    router.delete("/", (req, res) => {
+        const {id} = req.params;
+        const userId = req.session.user.id
 
+        db.query("DELETE FROM users WHERE id = ?", [userId], (err) => {
+            if (err) {
+                console.error("Database error:", err);
+                return res.status(500).json({message: "Database error."});
+            }
+            res.status(200).json({message: "User deleted successfully."});
+        });
+    });
+
+    module.exports = router;
 
 
