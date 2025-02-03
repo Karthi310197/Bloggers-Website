@@ -80,10 +80,11 @@ app.use("/scripts", express.static(path.join(__dirname, "Public", "scripts")));
 
 // Routes
 const userRoutes = require("./Routes/userRoutes");
-
+const articleRoutes = require("./Routes/articleRoutes");
 
 // API routes
 app.use("/api/users", userRoutes);
+app.use("/api/articles", articleRoutes);
 
 
 // Render Handlebars templates
@@ -99,6 +100,13 @@ app.get("/register", (req, res) => {
     res.render("register", {title: "Register - Blogging Platform"});
 });
 
+app.get("/articles", (req, res) => {
+    res.render("articles", {
+        title: "Articles - Blogging Platform",
+        articles: [] // dynamic response
+    });
+
+});
 
 // Test session route
 app.get("/api/session", (req, res) => {
@@ -109,11 +117,12 @@ app.get("/api/session", (req, res) => {
     }
 });
 
-
 // Start server
 const PORT = process.env.EXPRESS_PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+
 
 
