@@ -123,6 +123,27 @@ app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
 
+const multer = require('multer');
+
+
+// Set storage engine for multer
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, './uploads'); // Save files in 'uploads' directory
+    },
+    filename: (req, file, cb) => {
+        cb(null, Date.now() + path.extname(file.originalname)); // Save with unique timestamp as filename
+    }
+});
+
+// Initialize multer with storage settings
+const upload = multer({ storage: storage });
+
+
+
+
+
+
 
 
 
