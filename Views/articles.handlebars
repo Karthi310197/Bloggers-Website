@@ -10,6 +10,16 @@
 {{> header title="Explore Articles"}}
 <button onclick="handleLogout()">Logout</button>
 <button onclick="deleteAccount()">DeleteAccount</button>
+<form id="edit-user-form" class="form">
+    <h2>EDIT USER</h2>
+    <input type="text" id="realName" placeholder="Enter new name" required>
+    <input type="text" id="bio" placeholder="Enter new bio" required>
+    <input type="date" id="dob" placeholder="Date of Birth" required>
+    <input type="text" id="username" placeholder="Enter new username" required>
+
+
+    <button type="button" onclick="editUser()">Update</button>
+</form>
 <main>
     <section class="articles-list" id="articles-list">
         {{#each articles}}
