@@ -63,6 +63,27 @@ router.post("/", async (req, res) => {
     }
 });
 
+// Like an article
+router.post("/:id/like", async (req, res) => {
+    const { id } = req.params;
+
+    try {
+        const result= await db.query(
+            "UPDATE articles SET likes = likes + 1 WHERE id = ?",
+            [id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: "Article not found." });
+        }
+
+        res.status(200).json({ message: "Article liked successfully." });
+    } catch (err) {
+        console.error("Error liking article:", err);
+        res.status(500).json({ message: "Database error." });
+    }
+});
+
 
 
 
