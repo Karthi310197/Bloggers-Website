@@ -80,6 +80,25 @@ async function handleArticleSubmit(event) {
     }
 }
 
+///Like an article
+async function likeArticle(articleId) {
+    try {
+        const response = await fetch(`/api/articles/${articleId}/like`, {
+            method: "POST"
+        });
+        const responseData = await response.json();
+
+        if (response.ok) {
+            alert("Article liked!");
+            await fetchArticles(); // Refresh the articles list to update the like count
+        } else {
+            alert("Failed to like article.");
+        }
+    } catch (error) {
+        console.error("Error liking article:", error);
+    }
+}
+
 
 
 
