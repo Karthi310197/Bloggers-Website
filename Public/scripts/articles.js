@@ -12,6 +12,43 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+// Fetch all articles
+async function fetchArticles() {
+    try {
+        const response = await fetch("/api/articles");
+        const articlesList = document.getElementById("articles-list");
+
+        if (response.ok) {
+            const articles = await response.json();
+            // Ensure articles is an array
+            const articlesArray = Array.isArray(articles) ? articles : [articles];
+            console.log("articlesArray", articlesArray)
+            articlesList.innerHTML = "";
+
+            articlesArray.forEach((article) => {
+                const imageUrl = article.image_url ? ('/uploads/'+ article.image_url) : '/uploads/default.jpg';
+                const articleDiv = document.createElement("div");
+                articleDiv.className = "article";
+                articleDiv.innerHTML = `
+                    <h3>${article.title}</h3>
+                    <p>${article.content}</p>
+                    <img src="${imageUrl}" alt="image" width="600" height="300" />
+                    <button class="btn1" onclick="likeArticle(${article.id})">Like (${article.likes || 0})</button>
+                    <button class="btn1" onclick="viewComments(${article.id})">View Comments</button>
+                    <button class="btn1" onclick="editArticle(${article.id})">Edit</button>
+                    <button class="btn1" onclick="deleteArticle(${article.id})">Delete</button>
+                `;
+                articlesList.appendChild(articleDiv);
+            });
+        } else {
+            articlesList.innerHTML = "<p>Failed to load articles.</p>";
+        }
+    } catch (error) {
+        console.error("Error fetching articles:", error);
+    }
+}
+
+
 // Submit a new article
 async function handleArticleSubmit(event) {
     event.preventDefault();
