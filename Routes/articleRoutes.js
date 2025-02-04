@@ -3,6 +3,43 @@ const express = require("express");
 const db = require("../Config/db");
 const router = express.Router();
 
+// Fetch all articles
+router.get("/", async (req, res) => {
+    try {
+        const results = await db.query(
+            "SELECT * FROM articles ORDER BY created_at DESC"
+        );
+        res.json(results);
+    } catch (err) {
+        console.error("Error fetching articles:", err);
+        res.status(500).json({ message: "Database error." });
+    }
+});
+
+router.get("/:id", async (req, res) => {
+    const { id } = req.params;
+
+    try {
+        const results = await db.query("SELECT * FROM articles WHERE id = ?", [
+            id
+        ]);
+
+        if (results.length === 0) {
+            return res.status(404).json({ message: "Article not found." });
+        }
+
+        res.status(200).json(results[0]);
+    } catch (err) {
+        console.error("Error fetching article:", err);
+        res.status(500).json({ message: "Database error." });
+    }
+});
+
+
+
+
+
+
 // Add a new article
 router.post("/", async (req, res) => {
     const { title, content } = req.body;
