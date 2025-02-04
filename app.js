@@ -139,6 +139,34 @@ const storage = multer.diskStorage({
 // Initialize multer with storage settings
 const upload = multer({ storage: storage });
 
+// Route to create an article with an image upload
+app.post('/upload-article', upload.single('image'), async (req, res) => {
+    // Access article data and image file
+    const { title, content } = req.body;
+    console.log("req body file", req.body)
+    const imageUrl = req.file ? req.file.filename : null; // URL of the uploaded image
+    console.log("image url", req.file.filename)
+    const userId = req.session.user.id
+    // Here you can save the article data and image URL to your database
+    try {
+        const result = await db.query(
+            "INSERT INTO articles (title, content, user_id, image_url) VALUES (?, ?, ?, ?)",
+            [title, content, userId, imageUrl]
+        );
+        res.status(201).json({
+            message: "Article added successfully."
+        });
+    } catch (err) {
+        console.error("Error adding article:", err);
+        res.status(500).json({ message: "Database error." });
+    }
+});
+
+// Serve uploaded images statically
+app.use('/uploads', express.static('uploads'));
+
+
+
 
 
 
