@@ -110,6 +110,31 @@ router.post("/logout", (req, res) => {
         });
     });
 
-    module.exports = router;
+// Edit User Info
+router.put("/:id", (req, res) => {
+    const { id } = req.params;
+    const { username, realName, dob, bio } = req.body;
+
+    if (!username || !realName || !dob) {
+        return res.status(400).json({
+            message: "Username, real name, and date of birth are required."
+        });
+    }
+
+    db.query(
+        "UPDATE users SET username = ?, real_name = ?, dob = ?, bio = ?, WHERE id = ?",
+        [username, realName, dob, bio,id],
+        (err) => {
+            if (err) {
+                console.error("Database error:", err);
+                return res.status(500).json({ message: "Database error." });
+            }
+            res.status(200).json({ message: "User updated successfully." });
+        }
+    );
+});
+
+
+module.exports = router;
 
 
