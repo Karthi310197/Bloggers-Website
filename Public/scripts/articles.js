@@ -1,6 +1,39 @@
 document.addEventListener("DOMContentLoaded", () => {
-    console.log('App initialized');
+    fetchArticles();
+
+    const articleForm = document.getElementById("article-form");
+    if (articleForm) {
+        articleForm.addEventListener("submit", handleArticleSubmit);
+    }
+
+    const logoutButton = document.getElementById("logout-btn");
+    if (logoutButton) {
+        logoutButton.addEventListener("click", handleLogout);
+    }
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 async function handleLogout() {
     try {
