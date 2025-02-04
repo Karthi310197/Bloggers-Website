@@ -32,3 +32,5 @@ async function deleteAccount(){
         alert("An error occurred while logging out.");
     }
 }
+
+
