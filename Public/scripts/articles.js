@@ -12,6 +12,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+// Submit a new article
+async function handleArticleSubmit(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("article-title").value.trim();
+    const content = document.getElementById("article-content").value.trim();
+
+    if (!title || !content) {
+        alert("Title and content are required!");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/articles", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, content })
+        });
+
+        if (response.ok) {
+            alert("Article added successfully!");
+            await fetchArticles();
+            event.target.reset();
+        } else {
+            alert("Failed to add article.");
+        }
+    } catch (error) {
+        console.error("Error adding article:", error);
+    }
+}
 
 
 
