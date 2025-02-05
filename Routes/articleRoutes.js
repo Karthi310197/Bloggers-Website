@@ -1,4 +1,3 @@
-
 const express = require("express");
 const db = require("../Config/db");
 const router = express.Router();
@@ -12,12 +11,12 @@ router.get("/", async (req, res) => {
         res.json(results);
     } catch (err) {
         console.error("Error fetching articles:", err);
-        res.status(500).json({ message: "Database error." });
+        res.status(500).json({message: "Database error."});
     }
 });
 
 router.get("/:id", async (req, res) => {
-    const { id } = req.params;
+    const {id} = req.params;
 
     try {
         const results = await db.query("SELECT * FROM articles WHERE id = ?", [
@@ -25,28 +24,43 @@ router.get("/:id", async (req, res) => {
         ]);
 
         if (results.length === 0) {
-            return res.status(404).json({ message: "Article not found." });
+            return res.status(404).json({message: "Article not found."});
         }
 
         res.status(200).json(results[0]);
     } catch (err) {
         console.error("Error fetching article:", err);
-        res.status(500).json({ message: "Database error." });
+        res.status(500).json({message: "Database error."});
     }
 });
 
+// Fetch comments
+router.get("/:id/comments", async (req, res) => {
+    const articleId = req.params.id
+    try {
+        const results = await db.query(
+            "SELECT * FROM commentsblog WHERE article_id = ? ORDER BY created_at DESC",
+            [articleId]
+        );
 
+        if (results.length === 0) {
+            return res.status(404).json({message: "No comments found for this article."});
+        }
 
-
-
+        res.json(results);
+    } catch (err) {
+        console.error("Error fetching comments:", err);
+        res.status(500).json({message: "Database error."});
+    }
+});
 
 // Add a new article
 router.post("/", async (req, res) => {
-    const { title, content } = req.body;
+    const {title, content} = req.body;
     const userId = req.session.user.id;
 
     if (!title || !content) {
-        return res.status(400).json({ message: "Title and content are required." });
+        return res.status(400).json({message: "Title and content are required."});
     }
 
     try {
@@ -59,38 +73,38 @@ router.post("/", async (req, res) => {
         });
     } catch (err) {
         console.error("Error adding article:", err);
-        res.status(500).json({ message: "Database error." });
+        res.status(500).json({message: "Database error."});
     }
 });
 
 // Like an article
 router.post("/:id/like", async (req, res) => {
-    const { id } = req.params;
+    const {id} = req.params;
 
     try {
-        const result= await db.query(
+        const result = await db.query(
             "UPDATE articles SET likes = likes + 1 WHERE id = ?",
             [id]
         );
 
         if (result.affectedRows === 0) {
-            return res.status(404).json({ message: "Article not found." });
+            return res.status(404).json({message: "Article not found."});
         }
 
-        res.status(200).json({ message: "Article liked successfully." });
+        res.status(200).json({message: "Article liked successfully."});
     } catch (err) {
         console.error("Error liking article:", err);
-        res.status(500).json({ message: "Database error." });
+        res.status(500).json({message: "Database error."});
     }
 });
 
 // Edit an article
 router.put("/:id", async (req, res) => {
-    const { id } = req.params;
-    const { title, content } = req.body;
+    const {id} = req.params;
+    const {title, content} = req.body;
 
     if (!title || !content) {
-        return res.status(400).json({ message: "Title and content are required." });
+        return res.status(400).json({message: "Title and content are required."});
     }
 
     try {
@@ -100,17 +114,43 @@ router.put("/:id", async (req, res) => {
         );
 
         if (result.affectedRows === 0) {
-            return res.status(404).json({ message: "Article not found." });
+            return res.status(404).json({message: "Article not found."});
         }
 
-        res.status(200).json({ message: "Article updated successfully." });
+        res.status(200).json({message: "Article updated successfully."});
     } catch (err) {
         console.error("Error updating article:", err);
-        res.status(500).json({ message: "Database error." });
+        res.status(500).json({message: "Database error."});
     }
 });
 
+// Delete an article
+router.delete("/:id", async (req, res) => {
+    const articleId = Number(req.params.id);
+    const id = req.session.user.id
+
+    try {
+        // Delete associated comments
+        const [rows] = await db.query("SELECT * FROM articles WHERE id = ?", [articleId]);
+        if (rows.id !== articleId) {
+            return res.status(403).json({message: 'You cannot delete this article'});
+        }
 
 
+        await db.query("DELETE FROM commentsblog WHERE article_id = ?", [articleId]);
 
+        // Delete the article
+        const result = await db.query("DELETE FROM articles WHERE id = ?", [articleId]);
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({message: "Article not found."});
+        }
+
+        res.status(200)
+            .json({message: "Article and its comments deleted successfully."});
+    } catch (err) {
+        console.error("Error deleting article:", err);
+        res.status(500).json({message: "Database error."});
+    }
+});
 module.exports = router;
