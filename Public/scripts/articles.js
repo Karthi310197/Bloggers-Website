@@ -12,6 +12,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+function showAlert(message, type) {
+    const alertBox = document.createElement("div");
+    alertBox.className = `alert ${type}`;
+    alertBox.textContent = message;
+
+    document.body.appendChild(alertBox);
+    setTimeout(() => {
+        alertBox.remove();
+    }, 3000);
+}
+
 // Fetch all articles
 async function fetchArticles() {
     try {
@@ -26,7 +37,7 @@ async function fetchArticles() {
             articlesList.innerHTML = "";
 
             articlesArray.forEach((article) => {
-                const imageUrl = article.image_url ? ('/uploads/'+ article.image_url) : '/uploads/default.jpg';
+                const imageUrl = article.image_url ? ('/uploads/' + article.image_url) : '/uploads/default.jpg';
                 const articleDiv = document.createElement("div");
                 articleDiv.className = "article";
                 articleDiv.innerHTML = `
@@ -64,8 +75,8 @@ async function handleArticleSubmit(event) {
     try {
         const response = await fetch("/api/articles", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ title, content })
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({title, content})
         });
 
         if (response.ok) {
@@ -109,8 +120,8 @@ async function editArticle(articleId) {
     try {
         const response = await fetch(`/api/articles/${articleId}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ title, content })
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({title, content})
         });
 
         if (response.ok) {
@@ -124,31 +135,37 @@ async function editArticle(articleId) {
     }
 }
 
+//Delete an article
+async function deleteArticle(articleId) {
+    const confirmDelete = confirm("Are you sure you want to delete this article?");
 
+    if (!confirmDelete) return;
 
+    try {
+        const response = await fetch(`/api/articles/${articleId}`, {method: "DELETE"});
 
+        if (response.ok) {
+            alert("Article and its comments deleted successfully!");
+            fetchArticles(); // Refresh the articles list
+        } else {
+            const data = await response.json();
+            alert(data.message || "Failed to delete article.");
+        }
+    } catch (error) {
+        console.error("Error deleting article:", error);
+        alert("An error occurred while deleting the article.");
+    }
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// View comments for an article
+function viewComments(articleId) {
+    window.location.href = `/comments?id=${articleId}`;
+}
 
 
 async function handleLogout() {
     try {
-        const response = await fetch("/logout", { method: "POST" });
+        const response = await fetch("/logout", {method: "POST"});
 
         if (response) {
             alert("Logged out successfully!");
@@ -162,9 +179,9 @@ async function handleLogout() {
     }
 }
 
-async function deleteAccount(){
+async function deleteAccount() {
     try {
-        const response = await fetch("/delete", { method: "DELETE" });
+        const response = await fetch("/api/users/delete", {method: "DELETE"});
         if (response) {
             alert("User deleted successfully!");
             window.location.href = "/register"; // Redirect to login page
@@ -178,9 +195,10 @@ async function deleteAccount(){
 }
 
 async function editUser(userId) {
-    const realName = prompt("Enter new name:");
-    const bio = prompt("Enter new bio:");
-
+    const realName = document.getElementById("realName").value
+    const bio = document.getElementById("bio").value
+    const dob = document.getElementById("dob").value
+    const username = document.getElementById("username").value
     if (!realName || !bio) {
         showAlert("Both name and bio are required.", "error");
         return;
@@ -189,16 +207,14 @@ async function editUser(userId) {
     try {
         const response = await fetch(`/api/users/${userId}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ realName, bio })
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({realName, bio, dob, username})
         });
 
-        const data = await response.json();
-
-        if (response.ok) {
-            showAlert(data.message, "success");
+        if (response.status === 200) {
+            alert("user updated successfully");
         } else {
-            showAlert(data.message || "Failed to update user details.", "error");
+            alert("Failed to update user details.", "error");
         }
     } catch (error) {
         console.error("Error updating user details:", error);
