@@ -99,6 +99,31 @@ async function likeArticle(articleId) {
     }
 }
 
+// Edit an article
+async function editArticle(articleId) {
+    const title = prompt("Enter new title:");
+    const content = prompt("Enter new content:");
+
+    if (!title || !content) return;
+
+    try {
+        const response = await fetch(`/api/articles/${articleId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, content })
+        });
+
+        if (response.ok) {
+            alert("Article updated successfully!");
+            fetchArticles();
+        } else {
+            alert("Failed to update article.");
+        }
+    } catch (error) {
+        console.error("Error updating article:", error);
+    }
+}
+
 
 
 
