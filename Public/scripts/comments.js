@@ -39,3 +39,39 @@ async function fetchArticleDetails(articleId) {
     }
 }
 
+
+async function handleCommentSubmit(event, articleId) {
+    event.preventDefault();
+
+    const commentContent = document
+        .getElementById("comment-content")
+        .value.trim();
+
+    if (!commentContent) {
+        alert("Comment cannot be empty!");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/comments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ articleId, content: commentContent })
+        });
+        console.log("response", response)
+        if (response.ok) {
+            alert("Comment added successfully!");
+            document.getElementById("comment-form").reset();
+            fetchComments(articleId); // Reload comments
+            return;
+        } else {
+            const data = await response.json();
+            alert(data.message || "Failed to add comment.");
+        }
+    } catch (error) {
+        console.error("Error adding comment:", error);
+        alert("An error occurred while adding the comment.");
+    }
+}
+
+
