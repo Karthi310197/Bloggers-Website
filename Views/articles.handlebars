@@ -16,8 +16,6 @@
     <input type="text" id="bio" placeholder="Enter new bio" required>
     <input type="date" id="dob" placeholder="Date of Birth" required>
     <input type="text" id="username" placeholder="Enter new username" required>
-
-
     <button type="button" onclick="editUser()">Update</button>
 </form>
 <main>
@@ -26,8 +24,9 @@
             <div class="article">
                 <h3>{{title}}</h3>
                 <p>{{content}}</p>
-                <button onclick="likeArticle({{id}})">Like ({{likes}})</button>
+                <button onclick="likeArticle({{id}})">Like ({{likes}})---</button>
                 <button onclick="viewComments({{id}})">View Comments</button>
+                <button onclick="deleteArticle({{id}})">Delete--</button>
 
             </div>
         {{/each}}
