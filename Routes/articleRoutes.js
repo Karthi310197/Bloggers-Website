@@ -84,6 +84,32 @@ router.post("/:id/like", async (req, res) => {
     }
 });
 
+// Edit an article
+router.put("/:id", async (req, res) => {
+    const { id } = req.params;
+    const { title, content } = req.body;
+
+    if (!title || !content) {
+        return res.status(400).json({ message: "Title and content are required." });
+    }
+
+    try {
+        const result = await db.query(
+            "UPDATE articles SET title = ?, content = ? WHERE id = ?",
+            [title, content, id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: "Article not found." });
+        }
+
+        res.status(200).json({ message: "Article updated successfully." });
+    } catch (err) {
+        console.error("Error updating article:", err);
+        res.status(500).json({ message: "Database error." });
+    }
+});
+
 
 
 
