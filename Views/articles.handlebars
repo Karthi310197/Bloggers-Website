@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/styles/main.css" />
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="/styles/main.css"/>
     <title>{{title}}</title>
 </head>
 <body>
 {{> header title="Explore Articles"}}
 <button onclick="handleLogout()">Logout</button>
-<button onclick="deleteAccount()">DeleteAccount</button>
+<button onclick="deleteAccount()">Delete Account</button>
 <form id="edit-user-form" class="form">
-    <h2>EDIT USER</h2>
-    <input type="text" id="realName" placeholder="Enter new name" required>
-    <input type="text" id="bio" placeholder="Enter new bio" required>
-    <input type="date" id="dob" placeholder="Date of Birth" required>
-    <input type="text" id="username" placeholder="Enter new username" required>
-    <button type="button" onclick="editUser()">Update</button>
+    <h4>EDIT USER</h4>
+    <div id="edit-user-container">
+        <input type="text" id="realName" placeholder="Enter new name" required>
+        <input type="text" id="bio" placeholder="Enter new bio" required>
+        <input type="date" id="dob" placeholder="Date of Birth" required>
+        <input type="text" id="username" placeholder="Enter new username" required>
+        <input type="text" id="Password" placeholder="Enter new Password" required>
+        <button type="button" onclick="editUser()">Update</button>
+    </div>
 </form>
 <main>
     <section class="articles-list" id="articles-list">
@@ -24,13 +27,13 @@
             <div class="article">
                 <h3>{{title}}</h3>
                 <p>{{content}}</p>
-                <button onclick="likeArticle({{id}})">Like ({{likes}})---</button>
+                <button onclick="likeArticle({{id}})">Like ({{likes}})</button>
                 <button onclick="viewComments({{id}})">View Comments</button>
-                <button onclick="deleteArticle({{id}})">Delete--</button>
-
+                <button onclick="deleteArticle({{id}})">Delete</button>
             </div>
         {{/each}}
     </section>
+
     <section class="add-article">
         <h2>Add a New Article</h2>
         <form action="http://localhost:3000/upload-article" method="POST" enctype="multipart/form-data">
@@ -39,21 +42,6 @@
             <textarea name="content" placeholder="Article Content" required></textarea><br>
             <input type="file" name="image" accept="image/*" required><br>
             <button type="submit">Submit</button>
-        </form>
-
-        <form id="article-form">
-            <input
-                    type="text"
-                    id="article-title"
-                    placeholder="Enter Title"
-                    required
-            />
-            <textarea
-                    id="article-content"
-                    placeholder="Write your content here..."
-                    required
-            ></textarea>
-            <button type="submit">Publish Article</button>
         </form>
     </section>
 </main>
