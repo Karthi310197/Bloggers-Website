@@ -43,7 +43,7 @@ async function fetchArticles() {
                 articleDiv.innerHTML = `
                     <h3>${article.title}</h3>
                     <p>${article.content}</p>
-                    <img src="${imageUrl}" alt="image" width="600" height="300" />
+                    <img src="${imageUrl}" alt="image" width="600" height="500" />
                     <button class="btn1" onclick="likeArticle(${article.id})">Like (${article.likes || 0})</button>
                     <button class="btn1" onclick="viewComments(${article.id})">View Comments</button>
                     <button class="btn1" onclick="editArticle(${article.id})">Edit</button>
@@ -194,31 +194,59 @@ async function deleteAccount() {
     }
 }
 
-async function editUser(userId) {
-    const realName = document.getElementById("realName").value
-    const bio = document.getElementById("bio").value
-    const dob = document.getElementById("dob").value
-    const username = document.getElementById("username").value
+async function editUser() {
+    // Simulated existing user data (Replace with API call if needed)
+    const existingUserData = {
+        realName: "John Doe",
+        bio: "A passionate writer.",
+        dob: "1995-06-15",
+        username: "johndoe123"
+
+    };
+
+    // Populate fields with user data
+    document.getElementById("realName").value = existingUserData.realName;
+    document.getElementById("bio").value = existingUserData.bio;
+    document.getElementById("dob").value = existingUserData.dob;
+    document.getElementById("username").value = existingUserData.username;
+
+
+    // Replace form inputs dynamically (this makes the input fields reappear)
+    document.getElementById("edit-user-container").innerHTML = `
+        <input type="text" id="realName" value="${existingUserData.realName}" required>
+        <input type="text" id="bio" value="${existingUserData.bio}" required>
+        <input type="date" id="dob" value="${existingUserData.dob}" required>
+        <input type="text" id="username" value="${existingUserData.username}" required>
+        <button type="button" onclick="updateUser()">Save Changes</button>
+    `;
+}
+
+async function updateUser() {
+    const realName = document.getElementById("realName").value;
+    const bio = document.getElementById("bio").value;
+    const dob = document.getElementById("dob").value;
+    const username = document.getElementById("username").value;
+
     if (!realName || !bio) {
-        showAlert("Both name and bio are required.", "error");
+        alert("Both name and bio are required.");
         return;
     }
 
     try {
-        const response = await fetch(`/api/users/${userId}`, {
+        const response = await fetch(`/api/users/update`, {
             method: "PUT",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({realName, bio, dob, username})
         });
 
-        if (response.status === 200) {
-            alert("user updated successfully");
+        if (response.ok) {
+            alert("User updated successfully!");
         } else {
-            alert("Failed to update user details.", "error");
+            alert("Failed to update user details.");
         }
     } catch (error) {
-        console.error("Error updating user details:", error);
-        showAlert("An unexpected error occurred. Please try again later.", "error");
+        console.error("Error updating user:", error);
+        alert("An unexpected error occurred. Please try again.");
     }
 }
 
