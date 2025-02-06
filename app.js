@@ -81,10 +81,11 @@ app.use("/scripts", express.static(path.join(__dirname, "Public", "scripts")));
 // Routes
 const userRoutes = require("./Routes/userRoutes");
 const articleRoutes = require("./Routes/articleRoutes");
-
+const commentRoutes = require("./Routes/commentRoutes");
 // API routes
 app.use("/api/users", userRoutes);
 app.use("/api/articles", articleRoutes);
+app.use("/api/comments", commentRoutes);
 
 
 // Render Handlebars templates
@@ -106,6 +107,14 @@ app.get("/articles", (req, res) => {
         articles: [] // dynamic response
     });
 
+    app.get("/comments", (req, res) => {
+        res.render("comments", {
+            title: "Comments - Blogging Platform",
+            article: {}, // Pass article data
+            comments: [] // Pass dynamic comments
+        });
+    });
+
 });
 
 // Test session route
@@ -124,6 +133,7 @@ app.listen(PORT, () => {
 });
 
 const multer = require('multer');
+const handlebars = require("handlebars");
 
 
 // Set storage engine for multer
@@ -164,11 +174,6 @@ app.post('/upload-article', upload.single('image'), async (req, res) => {
 
 // Serve uploaded images statically
 app.use('/uploads', express.static('uploads'));
-
-
-
-
-
 
 
 
