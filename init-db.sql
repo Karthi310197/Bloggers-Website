@@ -3,18 +3,37 @@ SELECT DATABASE();
 
 drop table if exists users ;
 
-CREATE TABLE users  (
-                       id INT AUTO_INCREMENT PRIMARY KEY,
-                       username VARCHAR(255) UNIQUE NOT NULL,
+
+CREATE TABLE users (
+                       id            INT AUTO_INCREMENT PRIMARY KEY,
+                       user_id       INT unique,-- Auto-generates
+                       username      VARCHAR(255) UNIQUE NOT NULL,
                        password_hash VARCHAR(255) NOT NULL,
-                       real_name VARCHAR(255),
-                       dob DATE,
-                       bio TEXT,
-                       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                       real_name     VARCHAR(255),
+                       dob           DATE,
+                       bio           TEXT,
+                       created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO users (username, password_hash, real_name, dob, bio)
-VALUES
-    ('john_cena', '$2b$10$hashedpasswordexample1', 'John Cena', '1994-05-15', 'A software engineer who loves blogging.'),
-    ('jane_mike', '$2b$10$hashedpasswordexample2', 'Jane mike', '1985-03-22', 'A travel enthusiast and content creator.'),
-    ('mark_ant', '$2b$10$hashedpasswordexample3', 'Mark ant', '1997-07-10', 'A tech geek sharing coding tips and tricks.');
+
+drop table if exists articles ;
+CREATE TABLE articles (
+                          id INT AUTO_INCREMENT PRIMARY KEY,
+                          user_id INT NOT NULL,
+                          title VARCHAR(255) NOT NULL,
+                          content TEXT NOT NULL,
+                          image_url VARCHAR(255),
+                          likes INT DEFAULT 0,
+                          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+drop table if exists commentsblog  ;
+CREATE TABLE commentsblog (
+                          id INT AUTO_INCREMENT PRIMARY KEY,
+                          article_id INT NOT NULL,
+                          user_id INT NOT NULL,
+                          content TEXT NOT NULL,
+                          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                          FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE,
+                          FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
