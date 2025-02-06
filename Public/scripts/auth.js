@@ -12,6 +12,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+function showAlert(message, type) {
+    const alertBox = document.createElement("div");
+    alertBox.className = `alert ${type}`;
+    alertBox.textContent = message;
+
+    document.body.appendChild(alertBox);
+    setTimeout(() => {
+        alertBox.remove();
+    }, 3000);
+}
+
 
 // For handling the Login
 
@@ -101,26 +112,6 @@ async function handleRegister(event) {
         showAlert("An unexpected error occurred. Please try again later.", "error");
     }
 }
-
-
-function showAlert(message, type) {
-    const alertBox = document.createElement("div");
-    alertBox.className = `alert ${type}`;
-    alertBox.textContent = message;
-
-    document.body.appendChild(alertBox);
-    setTimeout(() => {
-        alertBox.remove();
-    }, 3000);
-}
-
-
-
-
-
-
-
-
 
 
 
