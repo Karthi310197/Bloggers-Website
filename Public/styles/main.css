@@ -1,99 +1,162 @@
+
+/* General Styles */
 body {
-    font-family: "Roboto", Arial, sans-serif;
+    font-family: "Poppins", Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f8f9fa;
-    color: #212529;
-    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.8;
+    transition: all 0.3s ease;
 }
 
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
 
-
+/* Header */
 header {
-    background-color: lightcoral;
+    background: linear-gradient(135deg, #FF5733, #C70039);
     color: white;
     text-align: center;
     padding: 1.5rem;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
 }
 
 header h1 {
     margin: 0;
     font-size: 2.5rem;
-    font-style: italic;
+    font-weight: bold;
 }
 
-/* main Content*/
+/* Navigation */
+nav {
+    text-align: center;
+    padding: 10px;
+    background: #FF5733;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Dark Mode Toggle */
+.dark-mode-toggle {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Main Content */
 main {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 2rem auto;
-    padding: 1.5rem;
-    background: wheat;
-    border-radius: 12px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* Form Styles (Login)*/
-
-.form {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
     padding: 2rem;
     background: white;
-    border-radius: 12px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-.form h2 {
-    margin-bottom: 1.5rem;
-    font-size: 1.8rem;
-    text-align: center;
-}
-
-input,
-textarea,
-button {
-    display: block;
-    width: 100%;
+/* Articles List */
+.articles-list .article,
+#comments-list .comment {
+    padding: 1.5rem;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
     margin-bottom: 1rem;
-    padding: 10px;
-    font-size: 1rem;
-    border: 1px solid #ced4da;
-    border-radius: 8px;
+    background: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
-
-input:focus,
-textarea:focus,
-button:focus {
-    outline: none;
-    border-color: #007bff;
-    box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.5);
+.articles-list .article:hover,
+#comments-list .comment:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
 }
 
-
-textarea {
-    min-height: 80px;
-    resize: none;
+/* Article Titles */
+.articles-list .article h3,
+#comments-list .comment h4 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    font-weight: bold;
 }
 
-button {
-    background-color:palevioletred;
+/* Article Text */
+.articles-list .article p,
+#comments-list .comment p {
+    margin: 10px 0;
+    color: #6c757d;
+}
+
+/* Button Styling */
+#edit-user-form button {
+    width: 100%;
+    padding: 8px;
+    background-color: #e1142f; /* Pink color */
     color: white;
     border: none;
-    font-size: 1.1rem;
+    border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background 0.3s ease-in-out;
 }
 
-button:hover {
-    background-color:red;
+#edit-user-form button:hover {
+    background-color: #d9435b; /* Darker pink on hover */
 }
 
-.error-message {
-    color: #e63946;
-    font-size: 0.9rem;
-    margin-top: -0.5rem;
+/* Alerts */
+.alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 20px;
+    font-size: 1rem;
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 1000;
+    animation: fadeInOut 4s ease-in-out;
 }
 
+.alert.success {
+    background-color: #28a745;
+}
+
+.alert.error {
+    background-color: #dc3545;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+    10%, 90% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+}
