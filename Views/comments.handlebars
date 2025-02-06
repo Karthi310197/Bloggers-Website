@@ -21,7 +21,6 @@
                 <div class="comment">
                     <p><strong>{{username}}</strong>: {{content}}</p>
                     <small>{{created_at}}</small>
-                    <button onclick="deleteComment({{id}})">Delete</button>
                 </div>
             {{/each}}
         {{else}}
@@ -35,7 +34,6 @@
             <button type="submit">Add Comment</button>
         </form>
     </section>
-
 </main>
 <script src="/scripts/comments.js"></script>
 </body>
