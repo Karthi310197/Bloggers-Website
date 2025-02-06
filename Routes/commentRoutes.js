@@ -46,5 +46,50 @@ router.post("/", async (req, res) => {
 });
 
 
+router.delete("/articles/:articleId/:id", async (req, res) => {
+    const { articleId, commentId } = Number(req.params.id);
+    const userId = req.session.user.id;
+
+    console.log("Article ID:", articleId);  // Confirm articleId
+    console.log("Comment ID:", commentId);  // Confirm commentId
+    console.log("User ID:", userId);        // Confirm user ID from session
+
+    // Validate commentId and articleId
+    if (!commentId || isNaN(commentId) || !articleId || isNaN(articleId)) {
+        return res.status(400).json({ message: "Valid comment and article IDs are required." });
+    }
+
+    try {
+        // Log the query you're using
+        const query = "SELECT * FROM commentsblog WHERE id = ?";
+        console.log("Running query:", query, "with commentId:", commentId);
+
+        const [comments] = await db.query(query, [commentId]);
+
+        console.log("Query result:", comments);  // Log the result to see what's returned
+
+        // if (!comments || comments.length === 0) {
+        //     return res.status(404).json({ message: "Comment not found." });
+        // }
+        //
+        // if (comments[0].user_id !== userId) {
+        //     return res.status(403).json({ message: "Unauthorized to delete this comment." });
+        // }
+
+        const result = await db.query("DELETE FROM commentsblog WHERE id = ?", [commentId]);
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: "Comment not found." });
+        }
+
+        res.status(200).json({ message: "Comment deleted successfully." });
+    } catch (err) {
+        console.error("Error deleting comment:", err);
+        res.status(500).json({ message: "Database error." });
+    }
+});
+
+
+
 
 module.exports = router;
