@@ -55,8 +55,8 @@ async function handleCommentSubmit(event, articleId) {
     try {
         const response = await fetch("/api/comments", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ articleId, content: commentContent })
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({articleId, content: commentContent})
         });
 
         if (response.ok) {
@@ -73,46 +73,6 @@ async function handleCommentSubmit(event, articleId) {
         alert("An error occurred while adding the comment.");
     }
 }
-
-// async function fetchComments(articleId) {
-//     try {
-//         const response = await fetch(`/api/articles/${articleId}/comments`);
-//
-//         const commentsList = document.getElementById("comments-list");
-//
-//         if (response.ok) {
-//             const comments = await response.json();
-//             commentsList.innerHTML = "";
-//
-//             if (comments.length > 0) {
-//                 comments.forEach((comment) => {
-//                     const commentDiv = document.createElement("div");
-//                     commentDiv.className = "comment";
-//                     commentDiv.innerHTML = `
-//             <p>${comment.content}</p>
-//             <small>${new Date(comment.created_at).toLocaleString()}</small>
-//
-//           `;
-//
-//                     commentsList.appendChild(commentDiv);
-//                 });
-//             } else {
-//                 commentsList.innerHTML =
-//                     "<p>No comments yet. Be the first to comment!</p>";
-//             }
-//         } else if (response.status === 404) {
-//             alert("No comments found for this article.");
-//             commentsList.innerHTML = "<p>No comments found for this article.</p>";
-//         } else {
-//             commentsList.innerHTML = "<p>Failed to load comments.</p>";
-//         }
-//     } catch (error) {
-//         console.error("Error fetching comments:", error);
-//         commentsList.innerHTML =
-//             "<p>An error occurred while fetching comments.</p>";
-//     }
-// }
-
 
 async function fetchComments(articleId) {
     try {
@@ -166,21 +126,17 @@ async function fetchComments(articleId) {
     }
 }
 
-
-
-
 async function deleteComment(commentId, articleId) {
-    console.log("Deleting comment with ID:", commentId); // Debugging line
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this comment?"
+    );
 
-    const confirmDelete = confirm("Are you sure you want to delete this comment?");
     if (!confirmDelete) return;
 
     try {
         const response = await fetch(`/api/comments/${commentId}`, {
             method: "DELETE"
         });
-
-        console.log(response)
 
         if (response.ok) {
             alert("Comment deleted successfully!");
@@ -195,3 +151,4 @@ async function deleteComment(commentId, articleId) {
         alert("An error occurred while deleting the comment.");
     }
 }
+
