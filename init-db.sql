@@ -1,6 +1,8 @@
 -- Your database initialisation SQL here
 SELECT DATABASE();
 
+
+
 drop table if exists users ;
 
 
