@@ -8,9 +8,9 @@ dotenv.config();
 
 const pool = mariadb.createPool({
     host: process.env.DB_HOST || "db.trex-sandwich.com",
-    user: process.env.DB_USER || "ad887",
-    password: process.env.DB_PASSWORD || "1670861",
-    database: process.env.DB_NAME || "ad887",
+    user: process.env.DB_USER || "username",
+    password: process.env.DB_PASSWORD || "password",
+    database: process.env.DB_NAME || "username",
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
